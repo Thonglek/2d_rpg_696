@@ -11,6 +11,8 @@ public class MapManager : MonoBehaviour
     private Tilemap theMap;
     public Tilemap TheMap { get { return theMap; } }
 
+    [SerializeField]
+    private GameObject playerPrefab;
     public Player FindPlayer()
     {
         return FindAnyObjectByType<Player>();
@@ -22,7 +24,10 @@ public class MapManager : MonoBehaviour
     {
         instance = this;
 
-        player = FindPlayer();
+        if (Settings.isNewGame)
+            GeneratePlayer();
+        else
+            player = FindPlayer();
     }
 
 
@@ -36,5 +41,13 @@ public class MapManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void GeneratePlayer()
+    {
+        GameObject playerObj = Instantiate(playerPrefab);
+        player = playerObj.GetComponent<Player>();
+
+        Settings.isNewGame = false;
     }
 }
